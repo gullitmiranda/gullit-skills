@@ -39,6 +39,12 @@ Exception: during migrations, adapters and conversion shims between old and new 
 
 - Prefer using `work` instead of organization- or employer-specific abbreviations in directory and namespace naming when the value is not a fixed identifier.
 
+## BB plugins
+
+- New bb plugins are standalone `bb-plugin-<name>` repos, born private on the work GitHub account (`<work>/bb-plugin-<name>`). Only work-exclusive plugins stay on that account long-term.
+- Mirror non-sensitive plugins to a private personal-account repo as an offboarding backup. Mirrored repos must stay free of employer/proprietary identifiers and secrets (`data-boundary`).
+- Plugins that can be public start private with the intent to publish. When made public, also publish to the BB plugin marketplace.
+
 ## Link formatting
 
 - The full form is a markdown link whose visible text is `<owner>/<repo>#<id> - <title>`. Example: `[<owner>/<repo>#682 - <title>](https://github.com/<owner>/<repo>/pull/682)`. Use `/issues/<id>` for issues.
