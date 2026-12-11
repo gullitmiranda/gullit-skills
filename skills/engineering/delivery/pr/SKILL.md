@@ -16,11 +16,44 @@ description: Pull request lifecycle - create and update PRs with gh CLI, validat
 - Load `quality` before local validation or CI monitoring; its Command Execution contract governs both.
 - Always include URLs when reporting GitHub PR/issue references; markdown links or compact raw URLs are fine, never bare `#123`.
 - Apply the `zeropath` skill only for PRs that already mention ZeroPath in the prompt, commits, diff, PR body, comments, or linked evidence. Do not add ZeroPath sections to unrelated PRs.
-- If the current branch belongs to a `gh stack` stack (check `gh stack view --json`), delegate stack operations (submit, sync, merge, navigation) to the `gh-stack` skill; never use `gh pr merge` on a stacked PR — use `gh stack merge <target> --yes`.
+- If the current branch belongs to a `gh stack` stack (check `gh stack view --json`), delegate stack operations (submit, sync, merge, navigation) to the `gh-stack` skill; never use `gh pr merge` on a stacked PR — use `gh stack merge <target> --yes --merge-method <method>` with an explicit method (see `## Merge Method`).
 - Never pass a merge strategy flag (`--squash`, `--rebase`) unless the user asked for it. Default to plain `git merge`/`gh pr merge` — no flag — and let the user's git config (`merge.ff` = `no`, e.g. `--no-ff`) decide. Explicit flags override the user's own configuration.
+- Never squash-merge and never assume squash is the repo's only method. Repository history is not evidence of policy. See `## Merge Method`.
 - Run quality checks before a standard PR is marked ready; `/pr draft` may open an early draft after an integrity preflight so remote checks can start.
 - Always wait for required checks to pass before merging, with `gh pr checks <n> --watch` (never `sleep` polling). Never bypass them (e.g. `gh pr merge --admin`) unless the user explicitly requests it (e.g. `--skip-check`). Do not use `--auto` for this — it enables GitHub's auto-merge on the PR, which is a different mechanism.
 - A remote merge is not the end of the workflow. Any route that confirms `MERGED` must complete the post-merge local reconciliation below, or report `merged-local-sync-blocked` with its blocker.
+
+## Merge Method
+
+Default to a **merge commit**. Never infer the allowed method from repository history: a repo whose
+history is mostly single-parent commits can still allow merge commits, and an agent that "follows
+the convention" it guessed is inventing a constraint the user never agreed to.
+
+1. Verify what the repo actually permits before choosing:
+
+   ```bash
+   gh api repos/<owner>/<repo> --jq '{merge_commit:.allow_merge_commit,squash:.allow_squash_merge,rebase:.allow_rebase_merge}'
+   gh api repos/<owner>/<repo>/branches/<base>/protection --jq '.required_linear_history.enabled'
+   ```
+
+   Read the repo rulesets too (`gh api repos/<owner>/<repo>/rulesets`) when protection is not the
+   authority, and remember a merge queue decides the method itself.
+2. Pick the strongest permitted method in this order: merge commit, rebase, squash. When
+   `required_linear_history` forbids merge commits, prefer rebase-merge over squash unless the user
+   asks otherwise: it keeps commit granularity.
+3. Pass the method explicitly. An omitted flag falls back to the repo's default method or, for
+   `gh stack merge`, the last-used method — either can silently squash:
+
+   ```bash
+   gh pr merge <n> --merge
+   gh stack merge <n> --yes --merge-method merge
+   ```
+
+4. Use squash only when merge commit and rebase are both unavailable, or the user asks for it. When
+   it happens, name the setting that forced it instead of presenting squash as the norm.
+5. Merge commits keep stack ancestry: after a stacked parent merges that way, the child needs only
+   `gh pr edit <n> --base <new-base>` — no rebase, no push, no lost approval. Say which of the two
+   paths applies rather than defaulting to a restack.
 
 ## PR Information Quality Contract
 

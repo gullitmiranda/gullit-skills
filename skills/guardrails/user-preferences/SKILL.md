@@ -60,6 +60,12 @@ Exception: during migrations, adapters and conversion shims between old and new 
 
 - In the user's **personal** GitHub repos (owner `gullitmiranda`, e.g. `~/code/gullit/...`), committing/pushing directly to `main` is allowed without explicit per-task confirmation. The safety skill's "never commit to main/master" rule applies to shared or organizational repos, not personal ones. Still keep commits well-scoped and reversible.
 
+## PR merge method
+
+- Never squash-merge, and never treat squash as a repository's default or only option. Merge commit
+  is the default; squash only when the repo permits nothing else. Verify the allowed methods before
+  choosing, per `pr` › Merge Method.
+
 ## Git commit cadence
 
 - During multi-block implementation on a delivery branch, create one well-scoped conventional commit after every completed, validated logical block. This standing preference authorizes those commits; it does not authorize commits to `main`/`master` or pushes.

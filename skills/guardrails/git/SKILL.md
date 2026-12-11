@@ -88,6 +88,7 @@ with `main` as a fresh base. NEVER merge the feature branch into `main`.
 ## Merge and Init Defaults
 
 - Use `git merge --no-ff` for branch merges unless the user explicitly requests fast-forward. For post-merge synchronization, use the PR workflow's `git pull --ff-only` protocol.
+- Never assume a repository's merge method from its history, and never squash by default: check the methods the repo allows and follow `pr` › Merge Method. Squash only when it is the only permitted option.
 - After a remote PR or stack merge is confirmed, reconcile the local base before ending the workflow; never force-sync a dirty or diverged worktree.
 - Initialize new Git projects on `main` by default.
 - Respect ignored files and explicitly mention ignored-file handling in action summaries.
