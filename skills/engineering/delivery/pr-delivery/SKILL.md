@@ -41,9 +41,9 @@ Defaults:
   `--ready`. Never a default.
 - `--solo`: the user is the sole reviewer. Passes through to `pr-babysit`,
   waiving the review-manifest gate for readiness and merge.
-- `--admin`: for a non-stacked PR, merge with `gh pr merge --admin`, bypassing
-  branch protection. Stacked PRs use `gh-stack`'s merge path. Only valid with
-  `--merge`; requires admin permission. Passes through to `pr-babysit`.
+- `--admin`: for a non-stacked PR, merge with `gh pr merge <n> --admin --merge`, bypassing
+  branch protection. Stacked PRs use `gh-stack`'s merge path with an explicit `--merge-method`.
+  Only valid with `--merge`; requires admin permission. Passes through to `pr-babysit`.
 
 `--ready` and `--merge` are user-facing pass-throughs to `pr-babysit`. The
 standalone `pr-babysit` default remains watch-only because monitoring a PR
