@@ -1,6 +1,6 @@
 ---
 name: model-selection
-description: Select and validate AI agent model configurations on a fixed orchestration surface. Use when choosing which model to run a task on, comparing models, effort levels, cost, latency, benchmarks, or profile defaults in Cursor, Zed, Claude Code, or another named agent surface.
+description: Select and validate AI agent model configurations on a fixed orchestration surface. Use when choosing which model to run a task on, comparing models, effort levels, cost, latency, benchmarks, or profile defaults in BB, Cursor, Zed, Claude Code, or another named agent surface.
 ---
 
 # Model Selection
@@ -43,6 +43,10 @@ that skill at the same operating card; do not invent a second lookup.
   availability, supported parameters, and provider eligibility on the chosen
   surface (for example an employer `llm-gateway` is ineligible on Cursor in the current
   setup).
+- On BB the surface precondition is the environment's provider configuration
+  (check with `bb provider list --environment <id>`). The Cursor operating
+  card does not transfer to BB; treat BB picks as pilots until BB-local
+  evidence exists.
 - Per-role model picks inside an execution cast belong to `agent-selection`.
   Use this skill when changing durable defaults, comparing candidates with
   evidence, or running a pilot—not to replace the orchestration cast.

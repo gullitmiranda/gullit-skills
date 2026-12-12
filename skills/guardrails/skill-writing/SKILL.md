@@ -31,6 +31,20 @@ Zed's built-in `create-skill`. This skill governs content quality.
 - **No restating the obvious.** If a competent agent would do it unprompted,
   delete the line.
 
+## Invocation Classes
+
+- **Policy or craft** (default): model-invocable; the description is the
+  trigger, written as "Use when...". Loading it whenever the description
+  matches must be safe - if self-start causes harm, it is not this class.
+- **Action** (user-invoked): session-level workflows that change state beyond
+  the current task - closeout, delivery, watch-and-merge. Set
+  `disable-model-invocation: true` and write the description as "Use when the
+  user runs /x or asks to ...". BB ignores the flag and injects the skill to
+  the model anyway; there the description phrasing is the only guard.
+- **Automations**: recurring or scheduled work is not a skill. Route it to bb
+  automations or a plugin watch; a skill may hand off to an automation but
+  must never poll or loop itself.
+
 ## Auditing an Existing Skill
 
 1. Read the SKILL.md. For each line, ask: "would the model do this anyway?"
