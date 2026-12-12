@@ -22,7 +22,7 @@ Execute one local implementation contract without assigning it a tracked lifecyc
 - Subagent writers must have disjoint write sets. The orchestrator reconciles,
   validates, and commits; it does not absorb parallelizable work without cause.
 - Per block: run scoped validation and an independent review with a **review**
-  `context-capsule` (or `code-review`). Review may overlap scoped validation.
+  `spawn` (or `code-review`). Review may overlap scoped validation.
   Do not review inside the implementer's debug transcript when a subagent or
   clean handoff is available.
 

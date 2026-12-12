@@ -41,13 +41,13 @@ agent by default; add roles only when delegation has a concrete benefit.
   `spawn_agent`, Task tool, background agent). If it does not:
   - Say clearly that subagents are not supported in this surface/profile.
   - Recommend a manual alternative: new agent thread, `ACP:<agent>`, terminal
-    agent, or a `context-capsule` the user pastes into another session.
+    agent, or a `spawn` the user pastes into another session.
   - Never run the requested work in the current thread proactively. Wait for
     the user to pick an alternative.
   Rationale: "run in background" executed in the parent thread blocks the
   conversation and duplicates work the user expected to happen elsewhere.
 - If the recommendation hands work to another tool or agent, invoke or
-  produce a `context-capsule` first — unless the role runs in the same thread
+  produce a `spawn` first — unless the role runs in the same thread
   through a native subagent tool, where the spawn prompt *is* the capsule. Do
   not also emit a markdown capsule in that case; offer it only as a pre-review
   of the prompts or when the handoff crosses surfaces.
@@ -132,7 +132,7 @@ agent by default; add roles only when delegation has a concrete benefit.
 4. If delegation remains, check subagent availability; if absent, stop at
    alternatives and wait. When it is available and a role needs an explicit
    model, resolve that model's ID on the surface before the first spawn.
-5. Build and emit the smallest honest cast. Put any handoff `context-capsule`
+5. Build and emit the smallest honest cast. Put any handoff `spawn`
    in its own fenced `markdown` block afterward, written in the conversation's
    language.
 

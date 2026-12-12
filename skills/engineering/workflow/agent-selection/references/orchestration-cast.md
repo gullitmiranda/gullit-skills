@@ -82,8 +82,8 @@ Effort: set only when the surface exposes it; otherwise `n/a`.
 
 ## Capsule types
 
-- **implement**: goal, decisions, constraints, paths, validation commands (`context-capsule` template).
-- **review**: diff command, commit list, spec/plan paths, standards paths only — see `context-capsule` review rule. No implementer debug narrative.
+- **implement**: goal, decisions, constraints, paths, validation commands (`spawn` template).
+- **review**: diff command, commit list, spec/plan paths, standards paths only — see `spawn` review rule. No implementer debug narrative.
 
 ## Delegation threshold
 
