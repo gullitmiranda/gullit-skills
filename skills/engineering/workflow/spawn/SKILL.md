@@ -1,16 +1,16 @@
 ---
 name: spawn
-description: Launch a new agent with the right context - fork for full context, or the smallest useful context capsule seeded into a fresh thread. Use when the user runs /spawn or asks for a subagent, handoff, fork, or a capsule for later resume or cross-tool transfer.
+description: Launch a new agent with the right context - fork for full context, a distilled context capsule for a fresh child thread, or nothing at all when the same thread can simply continue later. Use when the user runs /spawn or asks for a subagent, handoff, fork, or a capsule for cross-tool transfer.
 ---
 
 # Spawn
 
-Launch a new agent seeded with the right context: fork to continue with full context, or a fresh thread with a distilled capsule.
+Launch a new agent seeded with the right context. The destination decides the delivery; only a cross-tool transfer needs a capsule the user carries by hand.
 
 ## Hard Rules
 
-- Inside BB (`$BB_THREAD_ID`), deliver natively: `bb thread fork` for full context, `bb thread spawn --prompt-file -` with the capsule for a fresh thread, passing `--environment "$BB_ENVIRONMENT_ID"` when the new thread must see the same files. Outside BB, print the capsule in chat and let the user carry it.
-- A fork needs no capsule: the point of forking is the full context. A capsule is for fresh agents.
+- Inside BB (`$BB_THREAD_ID`), deliver natively: `bb thread fork` for full context, `bb thread spawn --prompt-file -` with the capsule for a fresh child, passing `--environment "$BB_ENVIRONMENT_ID"` when the child must see the same files. Outside BB, print the capsule in chat and let the user carry it.
+- A fork needs no capsule: the point of forking is the full context. A capsule is for a fresh agent.
 - Do not include secrets or private credentials.
 - Do not include work-only information in personal or public repositories unless it is explicitly safe.
 - Every claim was true when written. Mark validation as stale unless it was run in the current session or is immutable CI evidence; treat branches, PRs, and issues as possibly moved on.
@@ -22,8 +22,12 @@ Launch a new agent seeded with the right context: fork to continue with full con
 
 ## Process
 
-1. Choose the continuation: full context → fork; fresh and focused → capsule. If the user described what the next session will focus on, tailor the capsule to it.
-2. Identify the target audience (child subagent, parallel workstream, future resume, cross-tool agent) and capsule type (implement vs review).
-3. Write the capsule with only the context needed for the next action; preserve durable decisions and constraints without over-preserving stale implementation details. Prefer links, paths, branch names, issue numbers, and validation commands over raw transcript excerpts. Use [review-template.md](review-template.md) for reviews; otherwise [template.md](template.md).
-4. End with one recommended next action. For child agents, state the expected return format.
+1. Pick the destination:
+   - **Same thread, later:** no artifact — thread persistence is the handoff. Say so and stop; suggest `bb thread compact` when the context is bloated instead of writing a capsule.
+   - **Fork:** continue with full context → `bb thread fork`. No capsule.
+   - **Child subagent or parallel workstream:** fresh, focused context → capsule as the spawn prompt. If the user described the next focus, tailor the capsule to it.
+   - **Cross-tool agent, future resume, or a dead surface:** capsule in chat for the user to carry.
+2. Write the capsule (child and cross-tool only): the smallest context needed for the next action, durable decisions and constraints without stale implementation detail. Identify the audience (child subagent, parallel workstream, cross-tool agent) and capsule type (implement vs review).
+3. Prefer links, paths, branch names, issue numbers, and validation commands over raw transcript excerpts. Use [review-template.md](review-template.md) for reviews; otherwise [template.md](template.md).
+4. End with one recommended next action. For children, state the expected return format — the child's final response is reported to the parent automatically.
 5. Deliver per the BB rule above; outside BB, the fenced capsule in chat is the deliverable.
