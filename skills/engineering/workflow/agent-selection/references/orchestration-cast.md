@@ -4,7 +4,7 @@ Present the cast in **bullets** in chat (default). Use a wide markdown table
 only when the user asks for a table or when writing a durable artifact that
 benefits from columns. Keep the cast outside any handoff fence.
 
-Surface names: `Cursor local` | `Cursor cloud` | `Zed Agent` |
+Surface names: `BB` | `Cursor local` | `Cursor cloud` | `Zed Agent` |
 `ACP:<named-agent>` | `Terminal:<cli>`. Never write bare `ACP`.
 
 ## Chat format (default)
@@ -70,6 +70,15 @@ next row in the same column and mark the miss.
 | Review Standards | Remaining different family, or Muse Spark 1.3 Max | Merging Standards and Spec into one agent |
 | Validation / glue | Background column for the task class | Overspending Opus on Makefile glue |
 | Exploration | Main agent + interactive Light row; Luna Extra High only if delegated and substantial | Delegating a small lookup or final synthesis |
+
+On **BB**, resolve each role from the environment's provider catalog (`bb
+provider list --environment <id>`, `bb provider models`) and pass
+`--provider`, `--model`, and `--reasoning-level` per child at creation;
+`--new-environment worktree --base-branch <ref>` gives a writer its own
+worktree, and `--permission-mode` bounds its autonomy. Children never
+inherit the parent model. No BB operating card exists yet — per
+`model-selection`, BB picks are pilots; still name each model concretely
+from the catalog.
 
 On **Zed Agent** or terminal agents, use the employer-gateway overlay's cast
 card when the gateway is the provider; otherwise use the OpenRouter stage

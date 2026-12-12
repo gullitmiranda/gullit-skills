@@ -1,6 +1,6 @@
 ---
 name: agent-selection
-description: Recommend the agent cast for a workflow phase—surfaces, models, write sets, and review handoffs. Use before substantial implementation, multi-block plans, parallel workstreams, subagent use, Cursor/Zed selection, or terminal/ACP/Pi-style delegation.
+description: Recommend the agent cast for a workflow phase—surfaces, models, write sets, and review handoffs. Use before substantial implementation, multi-block plans, parallel workstreams, subagent use, BB child-thread casts, Cursor/Zed selection, or terminal/ACP/Pi-style delegation.
 ---
 
 # Agent Selection
@@ -38,7 +38,9 @@ agent by default; add roles only when delegation has a concrete benefit.
   [references/orchestration-surfaces.md](references/orchestration-surfaces.md).
 - **Subagent availability gate:** before recommending or using a subagent,
   check whether the current surface actually exposes a subagent tool (e.g.
-  `spawn_agent`, Task tool, background agent). If it does not:
+  `spawn_agent`, Task tool, background agent). Inside BB the gate is always
+  satisfied: `bb thread spawn --parent-self` is the native subagent, with
+  per-child model, worktree, and permission mode. If it does not:
   - Say clearly that subagents are not supported in this surface/profile.
   - Recommend a manual alternative: new agent thread, `ACP:<agent>`, terminal
     agent, or a `spawn` the user pastes into another session.
@@ -74,7 +76,10 @@ agent by default; add roles only when delegation has a concrete benefit.
   (Zed: `agent.subagent_model`, kept on the cheap swarm model) or hand the
   loop to a separate cheaper thread; never leave a long subagent loop on a
   premium thread model when the surface exposes no override. State which
-  model each delegated role actually runs on.
+  model each delegated role actually runs on. On BB this is native: each
+  child takes an explicit `--provider`/`--model`/`--reasoning-level` at
+  spawn — children do not inherit the parent's model — so name the model per
+  role in the cast.
 - **Boundary-filtered casts need creation-time overrides.** When the privacy
   boundary forbids externally-backed lanes but the surface's subagent default
   carries an external fallback, pass an explicit `model:` when each session is
@@ -86,7 +91,9 @@ agent by default; add roles only when delegation has a concrete benefit.
   surface's native model ID exactly as the surface exposes it (Zed: the
   `provider/model` ID from `list_agents_and_models` with `is_native: true`).
   A cast card names the *lane*; the surface qualifies it. Read the ID from the
-  surface instead of assembling it, and never pass a bare lane slug.
+  surface instead of assembling it, and never pass a bare lane slug. On
+  BB, resolve IDs from the environment's provider catalog (`bb provider
+  list --environment <id>`, `bb provider models`) before the first spawn.
 - **Spawn `model:` is creation-only.** A resumed session keeps its creation
   model, so a follow-up with `session_id` must omit `model:`. A failed spawn may
   still return a `session_id` — retry into it as a resume, not a new spawn. Put
@@ -108,18 +115,18 @@ agent by default; add roles only when delegation has a concrete benefit.
 | --- | --- |
 | Product or architecture decision | Main chat only |
 | Domain grilling | Main chat only |
-| Independent multi-block ready plan | Orchestrator + disjoint writers + clean-context reviewers (cast required); prefer Cursor when fine per-role models are needed |
+| Independent multi-block ready plan | Orchestrator + disjoint writers + clean-context reviewers (cast required); inside BB, children via `bb thread spawn` with per-thread model and own worktree; prefer Cursor only when the operating card's per-role models are needed |
 | Coupled multi-step work or final synthesis | Main agent; a one-role cast is sufficient |
 | Bounded exploration | Main agent for a few targeted reads; read-heavy investigation goes to a subagent with a bounded summary |
 | Parallel side question | Subagent only when it passes the delegation gate |
-| Side path becomes primary | Fork or new thread; new cast |
+| Side path becomes primary | Fork or new thread; new cast; inside BB `bb thread fork` carries the full context |
 | Focused single-block implementation | Current surface; cast may be one implementer row. Fine cast → Cursor; employer gateway/OpenRouter non-negotiable → Zed Agent |
 | Block or increment review | Parallel Standards ∥ Spec subagents; review capsules; not the writer transcript |
 | Long implementation writer | `Terminal:<cli>` or `ACP:<agent>` as writer when needed; keep orchestration on a surface that can cast, or use manual threads + capsules |
 | Harness-driven debugging | Terminal agent or IDE agent |
-| CI watch/fix loop | Background watcher or terminal agent |
+| CI watch/fix loop | Background watcher or terminal agent; inside BB, `bb pr-watch` wakes + `pr-babysit` wake response, never a polling loop |
 | Slack / Grok / work×xAI paths | Cursor local or cloud |
-| Tool switch or resume | Context capsule |
+| Tool switch or resume | Apply the `spawn` destination rules; inside BB the thread persists — a follow-up message continues, no capsule |
 | Exact history required | Full transcript transfer |
 
 ## Procedure
