@@ -22,13 +22,14 @@ Review this diff against standards and/or spec. Do not re-implement.
 
 ## Constraints
 
-- Read-only unless the parent explicitly asked for fixes.
+- Read-only unless the requester explicitly asked for fixes.
 - Things the reviewer must not do:
 
 ## Expected Return
 
 Findings only, under the axis requested (Standards and/or Spec). Under 400
-words per axis unless the parent specifies otherwise.
+words per axis unless the requester specifies otherwise. For BB, name the
+requesting thread and say how and when to return the findings.
 
 ## Recommended Next Action
 

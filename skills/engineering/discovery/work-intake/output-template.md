@@ -46,9 +46,7 @@ execution cast.
 This is the **execution** section: remaining critical path only. Do not repeat
 Status inventory (no “I2a largely done” bullets here).
 
-Use the **bullet** cast from `agent-selection`
-([orchestration-cast.md](../agent-selection/references/orchestration-cast.md)).
-Do not default to a wide table in chat.
+Use the **bullet** cast from `agent-selection`, not a wide table.
 
 - Mode / remaining scope / commit policy (one line)
 - Critical-path roles as bullets: runtime · **concrete model** · fallback ·
@@ -60,11 +58,9 @@ If solo sequential, give the exception reason in one line.
 
 ## Handoff Prompt
 
-Include only when work moves to another runtime. Put the completed
-`spawn` in one fenced `markdown` block so the user can copy it into
-the receiving thread unchanged; use the language of this conversation, not the
-English artifact default. Do not repeat the execution recommendation inside the
-prompt.
+Include only for a manual handoff or a requested preview. Put the capsule in
+one fenced `markdown` block in the language of the conversation. Do not echo
+a capsule already delivered as a native spawn prompt.
 
 ## Risks And Blockers
 

@@ -40,7 +40,7 @@ What has already been discovered, decided, implemented, or ruled out.
 
 ## Expected Return
 
-What the receiving agent should report back.
+What to return, who needs it, and when (for BB, include the thread reference and whether delivery is automatic or explicit).
 
 ## Recommended Next Action
 

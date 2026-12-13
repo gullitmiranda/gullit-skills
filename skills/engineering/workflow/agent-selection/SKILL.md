@@ -48,11 +48,11 @@ agent by default; add roles only when delegation has a concrete benefit.
     the user to pick an alternative.
   Rationale: "run in background" executed in the parent thread blocks the
   conversation and duplicates work the user expected to happen elsewhere.
-- If the recommendation hands work to another tool or agent, invoke or
-  produce a `spawn` first — unless the role runs in the same thread
-  through a native subagent tool, where the spawn prompt *is* the capsule. Do
-  not also emit a markdown capsule in that case; offer it only as a pre-review
-  of the prompts or when the handoff crosses surfaces.
+- In BB, distinguish ongoing workstreams with their own user discussion from
+  short-lived workers that owe one result to a requester. Keep local decisions
+  with the owning workstream; reserve the coordinator for decisions that affect
+  more than one workstream or change the project plan. Use `spawn` for the
+  notification and return route. A cast recommendation does not authorize a launch.
 - For independently executable multi-block plans, parallel streams, or
   block/increment review, present an **orchestration cast** using
   [references/orchestration-cast.md](references/orchestration-cast.md) in
@@ -113,8 +113,8 @@ agent by default; add roles only when delegation has a concrete benefit.
 
 | Situation | Recommended shape |
 | --- | --- |
-| Product or architecture decision | Main chat only |
-| Domain grilling | Main chat only |
+| Product or architecture decision | User and owning thread; escalate only when the coordinator must decide |
+| Domain grilling | User and owning thread |
 | Independent multi-block ready plan | Orchestrator + disjoint writers + clean-context reviewers (cast required); inside BB, children via `bb thread spawn` with per-thread model and own worktree; prefer Cursor only when the operating card's per-role models are needed |
 | Coupled multi-step work or final synthesis | Main agent; a one-role cast is sufficient |
 | Bounded exploration | Main agent for a few targeted reads; read-heavy investigation goes to a subagent with a bounded summary |
@@ -139,9 +139,10 @@ agent by default; add roles only when delegation has a concrete benefit.
 4. If delegation remains, check subagent availability; if absent, stop at
    alternatives and wait. When it is available and a role needs an explicit
    model, resolve that model's ID on the surface before the first spawn.
-5. Build and emit the smallest honest cast. Put any handoff `spawn`
-   in its own fenced `markdown` block afterward, written in the conversation's
-   language.
+5. Build and emit the smallest honest cast. For an authorized handoff, a
+   native subagent prompt is the capsule. Use `spawn` for BB delivery or
+   manual transfer. Show a fenced capsule in the conversation's language
+   only for manual transfer or an explicitly requested preview.
 
 ## Output
 
