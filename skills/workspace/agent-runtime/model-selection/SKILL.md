@@ -30,6 +30,16 @@ Two different questions share this skill. Do not mix their outputs.
 Per-role picks inside an execution cast still belong to `agent-selection`. Point
 that skill at the same operating card; do not invent a second lookup.
 
+## Model tier preference
+
+For routine work, prefer a suitable in-house model if it is available and
+working on the chosen surface. If the task needs frontier capability, go
+straight to an eligible frontier model rather than trying a basic external
+model first. Use a basic external model as a fallback when no suitable
+in-house option is available or working, or when the task requires that
+specific model (e.g., a benchmark). This is a preference, not a ban; the
+data boundary still applies.
+
 ## Hard Rules
 
 - Never silently change a profile or surface default.

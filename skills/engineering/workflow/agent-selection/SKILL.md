@@ -70,13 +70,14 @@ agent by default; add roles only when delegation has a concrete benefit.
   `unavailable` and either the next exposed option or a surface change (do
   not invent slugs). Do not leave Model as only `inherit` or
   “≠ writer if available”.
-- **Subagent model economics:** when spawned subagents inherit the parent
-  thread's model (native Zed `spawn_agent`), a looping or parallel cast runs
-  at the thread model's price. Prefer the surface's subagent-model override
-  (Zed: `agent.subagent_model`, kept on the cheap swarm model) or hand the
-  loop to a separate cheaper thread; never leave a long subagent loop on a
-  premium thread model when the surface exposes no override. State which
-  model each delegated role actually runs on. On BB this is native: each
+- **Subagent model economics:** apply `model-selection`'s model tier
+  preference per role before comparing prices. When spawned subagents inherit
+  the parent thread's model (native Zed `spawn_agent`), a looping or parallel
+  cast runs at the thread model's price. Prefer the surface's subagent-model
+  override (Zed: `agent.subagent_model`) or hand the loop to a separate
+  cheaper thread; never leave a long subagent loop on a premium thread model
+  when the surface exposes no override. State which model each delegated role
+  actually runs on. On BB this is native: each
   child takes an explicit `--provider`/`--model`/`--reasoning-level` at
   spawn — children do not inherit the parent's model — so name the model per
   role in the cast.
