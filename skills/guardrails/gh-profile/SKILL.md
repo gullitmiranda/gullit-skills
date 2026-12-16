@@ -14,7 +14,10 @@ per invocation. An editor login is not GitHub CLI authentication.
 
 - Never use `gh auth switch` — the wrapper routes per call; switching mutates global keyring state and races with parallel agents. This also applies when recovering from a wrong-account mistake: fix routing context, not global state.
 - Do not set `GH_TOKEN`/`GITHUB_TOKEN` manually for account selection; a preset token makes the wrapper pass through unchanged.
-- Fail closed when the account for a resource is ambiguous; ask the user, do not guess.
+- An explicitly requested publishing account takes precedence over repository and
+  directory routing defaults. Before a remote write, verify both the destination
+  and the acting account. If they conflict or are unclear, stop and ask; do not
+  switch accounts, change the destination, or create a fork as a workaround.
 - Do not expose tokens, credentials, or private resource contents in logs or published text.
 - Keep real account names and organization mappings in private machine config (dotfiles `config.yaml`), not in a public skill.
 

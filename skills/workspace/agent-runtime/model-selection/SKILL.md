@@ -1,6 +1,6 @@
 ---
 name: model-selection
-description: Select and validate AI agent model configurations on a fixed orchestration surface. Use when choosing which model to run a task on, comparing models, effort levels, cost, latency, benchmarks, or profile defaults in BB, Cursor, Zed, Claude Code, or another named agent surface.
+description: Select and validate AI agent model configurations on a fixed orchestration surface. Use when choosing models, validating a new client or machine setup, diagnosing a missing model, or comparing effort, cost, latency, benchmarks, or profile defaults.
 ---
 
 # Model Selection
@@ -62,6 +62,21 @@ data boundary still applies.
   evidence, or running a pilot—not to replace the orchestration cast.
 - If the orchestration surface is unset or contested, stop and use
   `agent-selection` first.
+
+## Setup verification
+
+1. Confirm the approved inference route for the target client and machine.
+   Signing in to an agent or discovering its skills does not verify that it
+   uses the intended gateway. Check documented protocol support before
+   pointing a client at a new endpoint.
+2. Check the exact model ID in both the upstream catalog and the target
+   client catalog. In BB, use `bb provider models <provider> --environment
+   <id> --json`. If only the upstream lists it, diagnose client discovery
+   before changing credentials or claiming a model access issue.
+3. Run a synthetic prompt in the target client with the exact provider and
+   model selected. Confirm the inference route and effective model, including
+   any fallback. A direct API success is not a client pass. Leave defaults
+   unchanged until validation is complete and report any remaining blocker.
 
 ## Core Rule
 
