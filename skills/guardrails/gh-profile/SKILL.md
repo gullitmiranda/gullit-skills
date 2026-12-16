@@ -18,6 +18,11 @@ per invocation. An editor login is not GitHub CLI authentication.
   directory routing defaults. Before a remote write, verify both the destination
   and the acting account. If they conflict or are unclear, stop and ask; do not
   switch accounts, change the destination, or create a fork as a workaround.
+- Default to a personal account for independent open-source contributions,
+  especially outside the designated work workspace. Public visibility alone
+  does not make an employer-managed repository personal. Honor explicit
+  account instructions and verify the effective identity before forking,
+  pushing, or posting to GitHub.
 - Do not expose tokens, credentials, or private resource contents in logs or published text.
 - Keep real account names and organization mappings in private machine config (dotfiles `config.yaml`), not in a public skill.
 
