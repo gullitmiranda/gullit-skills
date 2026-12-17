@@ -25,6 +25,15 @@ Write for the people who will read the message in Slack, not for this chat.
   corrections, or other destinations.
 - "Send directly" means skip the Slack draft, not skip the review: the text is
   still approved in chat first.
+- Send the approved text byte-for-byte. Slack renders mrkdwn: `*bold*`,
+  `_italic_`, `•` bullets, raw URLs. Never convert to standard markdown
+  (`**bold**`, `-`) before calling `slack_send_message` — even though its
+  tool schema says "standard markdown". The local `slack-mcp-stdio` bridge
+  posts mrkdwn straight to `chat.postMessage`, so `**bold**` ships as
+  literal asterisks.
+- Post-send edits are not a safety net: some workspaces close the edit
+  window (`edit_window_closed`), so a mis-formatted message can never be
+  fixed or deleted. Pre-send fidelity is the only fidelity.
 - The local `slack_send_message` bridge appends an attribution footer by
   default. Pass `show_footer: false` to omit it or `footer: "..."` to
   replace its text for that one message — only when the user asks for that
@@ -73,7 +82,9 @@ https://github.com/<owner>/<repo>/pull/<n>
    matters here, next step or ask, and clickable public links. Match channel
    tone from the recent messages, not from this conversation.
 4. **Ship posture.** Print the exact message and stop. Write to Slack only
-   after the user approves that text: `slack_send_message` directly;
+   after the user approves that text, then send it byte-for-byte — no
+   re-formatting pass between approval and the tool call. Route:
+   `slack_send_message` directly;
    `slack_send_message_draft` only when the user explicitly asked for a
    draft. Approval never extends to a later message. After send, return the
    message permalink when available.
