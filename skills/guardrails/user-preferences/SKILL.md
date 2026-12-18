@@ -35,6 +35,12 @@ Exception: during migrations, adapters and conversion shims between old and new 
 - Respond in the language of the conversation: mirror the user's current language and keep using it until they switch. No explicit request is needed.
 - Reports, summaries, feedback, and analysis delivered in the chat are conversation, not artifacts. The artifact-language policy applies only once content is saved to a file or published to an external system (commit, PR, issue, comment).
 
+## GUI automation
+
+- Never drive another app's GUI (Computer Use, `orca computer`, UI automation) without my explicit confirmation, even when it runs in the background. Before acting, explain what will open or change on screen and wait for approval.
+- Prefer a CLI/API path or hand me the UI steps. Use GUI automation only when I authorize it or explicitly ask for UI work.
+- This applies on every host by default. Per-host exceptions require my explicit grant.
+
 ## Naming preferences
 
 - Prefer using `work` instead of organization- or employer-specific abbreviations in directory and namespace naming when the value is not a fixed identifier.

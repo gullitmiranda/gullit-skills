@@ -1,6 +1,6 @@
 ---
 name: safety
-description: Git, command, Kubernetes, data, workspace, and temporary files safety rules. Use when committing, pushing, using kubectl, handling multi-repo workspaces, or performing destructive operations.
+description: Git, command, Kubernetes, data, workspace, GUI/computer-use, and temporary files safety rules. Use when committing, pushing, using kubectl, handling multi-repo workspaces, driving or automating another app's GUI (Computer Use / orca computer), or performing destructive operations.
 ---
 
 # Safety Rules
@@ -14,6 +14,7 @@ description: Git, command, Kubernetes, data, workspace, and temporary files safe
 - Never add gitignored files to git (`git add`) — at most, show the command for the user to run themselves.
 - Never commit files under `.agents/plans/` or `.cursor/plans` — one ignored plan tree; either path may be the real directory and the other a symlink.
 - Never execute `kubectl delete` or `kubectl apply`.
+- Never drive another app's GUI (Computer Use, `orca computer`, UI automation) without explicit user confirmation, even when it runs in the background; explain what will open or change on screen and wait for approval. Prefer CLI/API or hand the steps to the user. Per-host exceptions must be granted explicitly.
 - Do not change git stage without being asked; never commit unstaged changes without explicit request.
 - When splitting, stacking, or consolidating work from an existing feature/draft branch, never execute the mission on the source branch. Create a new working branch (or worktree) from the agreed base and treat the source branch as read-only input.
 - Before any `git commit` or `git push` in a personal repository, run the data-boundary scan. Do not skip it for notes, docs, or "I'll sanitize later."
