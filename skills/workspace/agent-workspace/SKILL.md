@@ -27,7 +27,7 @@ Apply the workspace model as a guardrail; install its repository contract only o
 - Leave legacy scratch paths (for example `.agent-tmp/`) ignored and untouched;
   document `.agents/scratch/` as the current path instead of migrating them.
 - Never publish links to either plan path (`publish-safe-links`).
-- Orca project/runtime configuration (`orca.yaml`, setup hooks, default tabs, workspace metadata) is owned by `orca-project-setup`, not this skill.
+- Orca project/runtime configuration (`orca.yaml`, Git-repository project layout, worktree cleanup, setup hooks, default tabs, workspace metadata) is owned by `orca-project-setup`, not this skill.
 
 ## Procedure
 
