@@ -1,6 +1,6 @@
 ---
 name: pr-babysit
-description: Watch PR heads, triage scoped conflicts and CI failures, make each PR ready or merge it only when the reviewed head SHA is green, and reconcile the local base after confirmed merges. Use for explicit PR monitoring, readiness, or merge workflows, or to respond to a bb pr-watch wake on this thread's PR.
+description: Watch PR heads, triage scoped conflicts and CI failures, make each PR ready or merge it only when the reviewed head SHA is green, and reconcile the local base after confirmed merges. Use for explicit PR monitoring, readiness, or merge workflows, or to respond to a watcher wake (`bb pr-watch` or `orca-pr-watch`) on this thread's PR.
 disable-model-invocation: true
 ---
 
@@ -46,7 +46,7 @@ For each PR, before watching or changing anything:
 
 Observe only the current expected head. Re-check its SHA before every remote mutation and after any watch returns.
 
-Inside BB, do not block on CI: once everything actionable is done and checks are pending, end the turn and let the PR Continue plugin (`bb pr-watch`) wake this thread on real transitions (checks failed/green, approval, review, merged, closed). The watch is derived automatically while this environment's PR is open; verify with `bb pr-watch list`, and apply the Wake Response rules on each wake. Only when the user explicitly asks to wait synchronously, or outside BB, use native GitHub watch commands within one bounded budget; if that budget expires with checks pending, return `timed-out` without restarting the budget or canceling remote runs.
+When a PR watcher is available (`bb pr-watch` inside BB or `orca-pr-watch` in Orca), do not block on CI: once everything actionable is done and checks are pending, end the turn and let the watcher wake this thread on real transitions (checks failed/green, approval, review, merged, closed). Ensure the PR is bound to this thread with the active watcher (`bb pr-watch` derives the watch automatically while the environment's PR is open; `orca-pr-watch add <pr-url>` binds it in Orca), verify with `bb pr-watch list` or `orca-pr-watch list`, and apply the Wake Response rules on each wake. Only when the user explicitly asks to wait synchronously, or when no PR watcher is available, use native GitHub watch commands within one bounded budget; if that budget expires with checks pending, return `timed-out` without restarting the budget or canceling remote runs.
 
 One invocation owns exactly one head SHA. Draft→ready conversion does not end the run (SHA unchanged). Any scoped fix that creates a new SHA ends this run's authority to ready or merge: return `needs-delta-review`; `pr-delivery` reviews the delta; only a new invocation pinned to the new SHA may proceed.
 
@@ -67,9 +67,9 @@ Inspect active unresolved threads only; read each comment body and the minimum l
 
 Fix only failures caused by this PR, only with scoped changes. Never alter a CI workflow or make unrelated changes to make a check pass. For a merge-blocking failure that appears unrelated, first check whether the branch is behind base; merge or rebase only if conflict resolution and intent are clear. Otherwise return `blocked` with the failure evidence.
 
-## Wake Response (BB)
+## Wake Response
 
-A `pr-watch` wake is input only and grants no autonomy; it does not carry this skill's invocation arguments. On each wake:
+A watcher wake (`bb pr-watch` or `orca-pr-watch`) is input only and grants no autonomy; it does not carry this skill's invocation arguments. On each wake:
 
 1. Re-derive the gates from current state: fetch head SHA, check state, review decision, unresolved threads. A wake about a head other than the expected one returns `stale-head`.
 2. Triage under the rules below (Merge Conflicts, Active Comments, CI) with the same scope limits. Mutations end this head's authority as usual.
@@ -97,7 +97,7 @@ Then apply in order:
 2. `--merge`: merge only after all prior conditions and repository protections are satisfied, including checks that started after ready conversion. Respect merge queues; never override protections. Always pass the method explicitly, chosen per `pr` › Merge Method: `gh pr merge <n> --merge` for a non-stacked PR, never a bare `gh pr merge`, which falls back to the repository default and can squash. For a non-stacked PR, `--admin` uses `gh pr merge <n> --admin --merge` only when explicitly requested; stacked PRs use `gh-stack` with an explicit `--merge-method` and report `admin` there.
 3. After the merge command returns, re-query the PR and continue only when its state is `MERGED`. Apply the `pr` skill's post-merge local reconciliation before returning `merged`. If the PR is queued or its state is otherwise not `MERGED`, do not update the local base as if the merge had landed.
 
-If checks are in progress: inside BB, return `waiting` and end the turn — the Wake Response re-enters here on the next transition. Synchronously, keep watching the same SHA. If they fail, triage under the CI rules. Stop and report when the failure cannot be safely fixed within scope or progress stops.
+If checks are in progress: when a PR watcher is available, return `waiting` and end the turn — the Wake Response re-enters here on the next transition. Synchronously, keep watching the same SHA. If they fail, triage under the CI rules. Stop and report when the failure cannot be safely fixed within scope or progress stops.
 
 ## After a Confirmed Merge
 
@@ -117,7 +117,7 @@ Return one of:
 - `needs-decision`: a user decision is required.
 - `stale-head`: another actor changed the PR head.
 - `blocked`: CI, conflict, policy, review-integrity, or external condition cannot be safely resolved.
-- `waiting`: inside BB, everything actionable is done and checks are pending; the turn ends and `bb pr-watch` wakes this thread on the next transition.
+- `waiting`: a PR watcher is available, everything actionable is done and checks are pending; the turn ends and the watcher (`bb pr-watch` or `orca-pr-watch`) wakes this thread on the next transition.
 - `timed-out`: checks did not settle within the active watcher limit (synchronous watch only).
 - `queued`: the merge was accepted or queued, but the PR is not yet `MERGED`; local base synchronization was not attempted.
 - `merged`: only after explicit merge mode succeeds and post-merge local reconciliation succeeds.

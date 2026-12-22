@@ -125,7 +125,7 @@ agent by default; add roles only when delegation has a concrete benefit.
 | Block or increment review | Parallel Standards ∥ Spec subagents; review capsules; not the writer transcript |
 | Long implementation writer | `Terminal:<cli>` or `ACP:<agent>` as writer when needed; keep orchestration on a surface that can cast, or use manual threads + capsules |
 | Harness-driven debugging | Terminal agent or IDE agent |
-| CI watch/fix loop | Background watcher or terminal agent; inside BB, `bb pr-watch` wakes + `pr-babysit` wake response, never a polling loop |
+| CI watch/fix loop | Background watcher or terminal agent; `bb pr-watch` or `orca-pr-watch` wakes + `pr-babysit` wake response, never a polling loop |
 | Slack / Grok / work×xAI paths | Cursor local or cloud |
 | Tool switch or resume | Apply the `spawn` destination rules; inside BB the thread persists — a follow-up message continues, no capsule |
 | Exact history required | Full transcript transfer |
