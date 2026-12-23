@@ -67,6 +67,9 @@ https://github.com/<owner>/<repo>/pull/<n>
   more than enough.
 - Reply in the existing thread when one covers the same change; never re-explain
   what that thread already says.
+- Re-review after fixes: reply in the existing review thread when one exists;
+  summarize in one line what changed (fixes applied, CI green) plus the full PR
+  URL. Never re-send for a `head_sha` already requested.
 - Elaborate only when the request needs it — the user asked for detail, or
   omitting a fact would mislead the reviewer (non-obvious risk, rollback or
   sequencing caveat, a decision they must make). Even then, pick one: a short

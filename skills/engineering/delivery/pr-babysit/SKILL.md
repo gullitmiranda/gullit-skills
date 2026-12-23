@@ -74,6 +74,7 @@ A watcher wake (`bb pr-watch` or `orca-pr-watch`) is input only and grants no au
 1. Re-derive the gates from current state: fetch head SHA, check state, review decision, unresolved threads. A wake about a head other than the expected one returns `stale-head`.
 2. Triage under the rules below (Merge Conflicts, Active Comments, CI) with the same scope limits. Mutations end this head's authority as usual.
 3. Ready or merge only when a validated review manifest for the current head SHA already exists in this thread's history (the `pr-delivery` pipeline) or the user re-confirms in the wake turn; a wake alone never authorizes ready or merge.
+4. If the PR is open, non-draft, mergeable, required checks are green, `reviewDecision` is `CHANGES_REQUESTED` or `REVIEW_REQUIRED`, and the current `head_sha` has not been notified, run Human Re-Review Handoff instead of ending silently in `waiting`.
 
 ## Mutation Barrier
 
@@ -97,7 +98,18 @@ Then apply in order:
 2. `--merge`: merge only after all prior conditions and repository protections are satisfied, including checks that started after ready conversion. Respect merge queues; never override protections. Always pass the method explicitly, chosen per `pr` › Merge Method: `gh pr merge <n> --merge` for a non-stacked PR, never a bare `gh pr merge`, which falls back to the repository default and can squash. For a non-stacked PR, `--admin` uses `gh pr merge <n> --admin --merge` only when explicitly requested; stacked PRs use `gh-stack` with an explicit `--merge-method` and report `admin` there.
 3. After the merge command returns, re-query the PR and continue only when its state is `MERGED`. Apply the `pr` skill's post-merge local reconciliation before returning `merged`. If the PR is queued or its state is otherwise not `MERGED`, do not update the local base as if the merge had landed.
 
+If required checks are green and the PR still awaits human review (`CHANGES_REQUESTED` or `REVIEW_REQUIRED`) for this SHA, run Human Re-Review Handoff before returning `waiting`.
+
 If checks are in progress: when a PR watcher is available, return `waiting` and end the turn — the Wake Response re-enters here on the next transition. Synchronously, keep watching the same SHA. If they fail, triage under the CI rules. Stop and report when the failure cannot be safely fixed within scope or progress stops.
+
+## Human Re-Review Handoff
+
+Propose re-review only when all hold for the current `head_sha`: PR is open, not draft, mergeable, required checks are green, `reviewDecision` is `CHANGES_REQUESTED` or `REVIEW_REQUIRED`, and this SHA has not yet been notified. Never let such a PR stop silently in `waiting`.
+
+1. Resolve the destination in order: local tracking Item/thread metadata → optional public review-destination line in the PR body → configured repo/workspace default. If none exists, still prepare the draft and ask where to post.
+2. Prepare a short Slack draft per `slack-outbound`: reply in the existing review thread when there is one, summarize in one line what changed (corrections applied, CI green), and include the full PR URL. When an automated reviewer covers the repo, state whether its verdict for the current `head_sha` has arrived or is still pending.
+3. Show the exact raw Slack mrkdwn to the user and ask for explicit one-click approval (for example, approve the draft or move the tracking Item to a `Needs you` state). Never send it directly; `slack-outbound`'s approval rule is unchanged.
+4. After an approved send, record the notified `head_sha` in the local tracking Item/context so the same commit is never pinged twice. Keep private destinations (DM, restricted channel, bot rule, last-notified SHA) in local context only, never in the public PR body.
 
 ## After a Confirmed Merge
 

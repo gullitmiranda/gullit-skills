@@ -72,6 +72,7 @@ Hard rules:
 - No "tests passed" without command evidence.
 - Remove stale sections when scope changes; do not append contradictory notes.
 - Prefer short factual bullets over marketing text.
+- Optional review-destination line (`Review channel:` / `Notify:`) only in private/internal repositories: name a channel visible to PR readers or a review team. Never add private DM links, restricted channels readers cannot access, internal bot/agent instructions, or private identifiers; public repositories get no destination line. Apply `data-boundary` and `publish-safe-links` before adding it.
 
 ## Routes
 
