@@ -1,7 +1,6 @@
 ---
 name: zed-threads
 description: Search the user's Zed agent threads by keyword or regex. Use when the user references a prior Zed conversation, asks "what did we discuss about X in Zed", wants to find a thread by remembered command/topic, or asks to grep their Zed agent history. Autodetects the threads.db location on Linux, macOS, and Windows (respecting $XDG_DATA_HOME, the platform default data dir, --user-data-dir of running Zed instances, and $ZED_USER_DATA_DIR / --profile). Supports searching multiple active Zed profiles at once when detected. Overridable via --db / $ZED_THREADS_DB. Decompresses zstd message blobs.
-TODO: update schema to v1.4.0
 ---
 
 # Zed thread search
