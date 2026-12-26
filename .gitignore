@@ -8,5 +8,9 @@ Thumbs.db
 *.swp
 *.swo
 
+# Python bytecode
+__pycache__/
+*.pyc
+
 # Legacy local agent plans
 .cursor/plans
