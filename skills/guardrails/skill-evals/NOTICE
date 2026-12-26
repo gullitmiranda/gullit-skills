@@ -1,0 +1,26 @@
+Skill Evals — Attribution Notice
+
+This skill adapts concepts, workspace layout, schemas, and portions of
+scripts from Anthropic's skill-creator:
+
+  Source: anthropics/skills, skills/skill-creator
+  Reference commit: 719bc4d770751e89b8937629f83a2f87bcdef070 (2026-12-22)
+  License: Apache License 2.0
+
+Derived files carry an attribution header or notice:
+- SKILL.md (workflow and review-loop concepts)
+- references/schemas.md
+- references/grader.md
+- references/comparator.md
+- references/analyzer.md
+- scripts/init_eval_workspace.py
+- scripts/aggregate_benchmark.py
+- scripts/generate_review.py
+- scripts/run_trigger_eval.py
+
+Explicitly not adapted from upstream: Claude.ai and Cowork-specific
+instructions, package_skill.py and .skill zip packaging, the generic
+"pushy" description recommendation, and external CDN dependencies in the
+review viewer.
+
+The full upstream license text is in UPSTREAM-LICENSE.md (Apache 2.0).
