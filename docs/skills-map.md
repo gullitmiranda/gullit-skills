@@ -34,6 +34,14 @@ Use these to implement and assess a ready contract.
 - `end`: end the session by running the hygiene, archiving the plan, and tearing down the finished worktree and branch.
 - `quality`: apply checks and output hygiene.
 
+## Skill authoring and evaluation
+
+Use these when creating, auditing, or measuring a skill.
+
+- `skill-writing`: write or audit lean skills with portable format, authoring patterns, and invocation classes.
+- `skill-evals`: opt-in eval, benchmark, and trigger-tuning workflow with runtime adapters and an offline review packet.
+- Validation: `python3 scripts/validate_skills.py --strict` and `python3 -m unittest discover -s tests -v`.
+
 ## Guardrails
 
 Use these whenever their boundary applies.

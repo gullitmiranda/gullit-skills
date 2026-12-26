@@ -1,6 +1,6 @@
 ---
 name: agent-notes
-description: Create, transition, supersede, or distill tracked agent notes under `.agents/notes/`. Use for durable decisions, research, proposals, missions, and coordination context. Notes are routed to a destination repo by topic scope (see Routing), never to whichever project the current thread happens to run in. A workspace root that is not a repository also uses `<workspace>/.agents/notes/` (see Workspace Roots Without a Repo).
+description: Create, transition, supersede, or distill tracked agent notes under `.agents/notes/`. Use for durable decisions, research, proposals, missions, and coordination context. Notes are routed to a destination repo by topic scope (see Routing), never to whichever project the current thread happens to run in. A workspace root that is not a repository also uses the workspace `.agents/notes/` path (see Workspace Roots Without a Repo).
 ---
 
 # Agent Notes

@@ -1,8 +1,9 @@
 # References
 
 These repositories influenced the workflow design in this repo. They are
-references, not dependencies. Do not vendor their code or assume their exact
-tooling is present.
+references, not dependencies. Do not vendor their code blindly or assume their
+exact tooling is present; any narrow adaptation must keep attribution and its
+license.
 
 ## Matt Pocock Skills
 
@@ -61,6 +62,31 @@ How this repo uses the ideas:
 - Put tool-specific details under `docs/tool-adapters/`.
 - Consider future Pi or terminal-agent extensions only after the workflow docs
   prove useful in practice.
+
+## Anthropic Skills (skill-creator)
+
+Repository: <https://github.com/anthropics/skills>
+
+Useful ideas:
+
+- Empirical skill lifecycle: evals, grading with evidence, benchmark stats,
+  blind comparison, description trigger evaluation, and an offline review
+  packet.
+- Progressive disclosure and bundled `scripts/`, `references/`, and `assets/`.
+- Explaining the why behind instructions and keeping skills free of
+  time-sensitive detail.
+
+How this repo uses the ideas:
+
+- `skill-writing` keeps the lean standard and invocation classes while adding
+  portable format rules, progressive disclosure, script/reference/asset
+  guidance, safety, and evaluation fit.
+- `skill-evals` adapts a narrow subset of concepts, schemas, and script
+  structures from `skills/skill-creator` under Apache-2.0. See its `NOTICE`
+  and `UPSTREAM-LICENSE.md`; the viewer is static and offline.
+- Explicitly not adopted: Claude.ai/Cowork-only instructions, `.skill` zip
+  packaging, the generic "pushy" description recommendation, and external
+  CDN dependencies in the viewer.
 
 ## Local Design Choice
 

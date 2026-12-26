@@ -18,6 +18,11 @@ docs/                          # Workflow composition and runtime adapters
   workflows/
   tool-adapters/
 
+scripts/                       # Repository validation tooling
+  validate_skills.py
+
+tests/                         # Python unittest suite
+
 .agents/                       # This repository's agent workspace contract
   AGENTS.md
   notes/                       # Tracked durable working knowledge
@@ -54,6 +59,18 @@ The core workflow is self-contained and composes small skills instead of requiri
 
 See [`docs/skills-map.md`](docs/skills-map.md) for the workflow map, [`docs/workflows/`](docs/workflows/) for examples, and [`docs/tool-adapters/`](docs/tool-adapters/) for runtime guidance.
 
+## Skill authoring and maintenance
+
+- `skill-writing`: author or audit lean skills with portable format and authoring-pattern references.
+- `skill-evals`: optional eval, benchmark, and trigger-tuning workflow with runtime adapters and an offline review packet.
+
+Validate the repository locally:
+
+```bash
+python3 scripts/validate_skills.py --strict
+python3 -m unittest discover -s tests -v
+```
+
 ## SKILL.md format
 
 Each skill is a `SKILL.md` file with YAML frontmatter:
@@ -69,7 +86,7 @@ description: Short description of what the skill does and when to use it.
 Instructions for the agent.
 ```
 
-See the [Agent Skills specification](https://agentskills.io) for the full format reference.
+See the [Agent Skills specification](https://agentskills.io) for the full format reference and `skill-writing`'s format reference for the portable key allowlist and validation rules.
 
 ## Install
 
