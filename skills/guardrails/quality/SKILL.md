@@ -22,7 +22,7 @@ Use only **U+0020** (space) and **LF/CRLF**. Avoid:
 
 When pasting or referencing external text, rewrite it as clean text instead of copying raw content that may contain gremlins.
 
-**/gremlin-clean:** follow the `gremlin-clean` skill: run its bundled `scripts/strip-gremlins.py` on the target file(s) and report. The script skips binary files (`.db`, `.sqlite`, images, archives, fonts, compiled files, etc.).
+**/gremlin-clean:** follow the `gremlin-clean` skill: run its bundled `../gremlin-clean/scripts/strip-gremlins.py` on the target file(s) and report. The script skips binary files (`.db`, `.sqlite`, images, archives, fonts, compiled files, etc.).
 
 ## File Operations
 

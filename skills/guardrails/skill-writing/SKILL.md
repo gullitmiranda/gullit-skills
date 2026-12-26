@@ -38,6 +38,7 @@ would NOT do on its own; cut the rest.
    description; portable format in
    [frontmatter](references/format-and-frontmatter.md).
 3. **Cut/check**: drop obvious lines; limits near top, detail in references,
-   no cross-skill refs in description; run `scripts/validate_skills.py`.
+   no cross-skill refs in description; run the repository validator from the
+   repo root when available.
 4. **Report**: what changed/cut and why; flag trigger ambiguity and suggest
    `skill-evals` only when impact is high or triggering is in doubt.
