@@ -21,17 +21,17 @@ Execute one local implementation contract without assigning it a tracked lifecyc
   `agent-selection`.
 - Subagent writers must have disjoint write sets. The orchestrator reconciles,
   validates, and commits; it does not absorb parallelizable work without cause.
-- Per block: run scoped validation and an independent review with a **review**
-  `spawn` (or `code-review`). Review may overlap scoped validation.
-  Do not review inside the implementer's debug transcript when a subagent or
-  clean handoff is available.
+- Per block: run scoped validation and an independent three-axis `code-review`
+  (fresh context per axis; use **review** `spawn` capsules when delegating).
+  Review may overlap scoped validation. Do not review inside the implementer's
+  debug transcript when a subagent or clean handoff is available.
 
 ## Procedure
 
 1. Inspect plan scope, repository instructions, branch/worktree, local changes, relevant files, validation commands, and applicable commit cadence. Record the plan as local, its readiness, and `n/a` lifecycle.
 2. Publish the orchestration cast (`agent-selection`). Prepare the execution branch or worktree when needed. Break the work into reviewable blocks with minimum validation and commit boundaries when the cadence calls for them.
 3. Execute each block through the cast: implement only within assigned write sets, run scoped validation, run clean-context review (overlap allowed), then commit when authorized. Never include ignored local plans.
-4. After the final block, run full-diff review and report implementation evidence, validation, uncompleted items, risks, and the next route. Use `work-closeout` when the user asks to assess or change the local plan after execution.
+4. After the final block, run full-diff `code-review` and report implementation evidence, validation, uncompleted items, risks, and the next route. Use `work-closeout` when the user asks to assess or change the local plan after execution.
 
 ## Scope
 

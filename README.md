@@ -48,6 +48,7 @@ The core workflow is self-contained and composes small skills instead of requiri
 - `work-intake`: inspect context and select the smallest next route.
 - `work-plan`: create or refine one ready local implementation plan.
 - `build-plan`: execute one ready local implementation plan.
+- `code-review`: review a fixed change on three independent axes: Correctness & Blast Radius, Standards, and Spec.
 - `incremental-delivery`: coordinate multiple independent deliveries.
 - `work-closeout`: assess a plan or work context and perform confirmed closeout actions.
 - `end`: end the session with hygiene, plan archival, and worktree teardown.
