@@ -29,6 +29,7 @@ Use these to establish the artifact contract or make implementation ready.
 Use these to implement and assess a ready contract.
 
 - `build-plan`: execute one ready local implementation plan.
+- `code-review`: review a fixed change on three independent axes: Correctness & Blast Radius, Standards, and Spec.
 - `incremental-delivery`: coordinate multi-increment implementation when needed.
 - `work-closeout`: classify a plan or context and perform only confirmed closure actions.
 - `end`: end the session by running the hygiene, archiving the plan, and tearing down the finished worktree and branch.

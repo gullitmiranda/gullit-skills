@@ -24,7 +24,7 @@ Seed new agents with the right context and route their results to the thread tha
 - Do not duplicate content already captured in durable artifacts (specs, plans, ADRs, issues, commits, diffs); reference them by path or URL.
 - **Always a snippet in chat:** whenever the capsule appears in the conversation, print its complete content as one fenced `markdown` block, with recommendations and other reader-facing guidance outside it. For native delivery, the spawn prompt is the capsule; show it in chat only if the user asks to preview it.
 - **Language:** write the capsule in the language of the conversation that requested it, not the English artifact default in `user-preferences`. Template section headings follow that language too. Language of the capsule does not change the language of durable returns.
-- **Review capsules** (Standards, Spec, Bugbot, security, or block review): include only the diff command, commit list, spec/plan paths, and standards paths (plus expected return). Do **not** include the implementer's debug narrative, failed-command archaeology, or chat history. Prefer [review-template.md](review-template.md) over the full template.
+- **Review capsules** (Correctness & Blast Radius, Standards, Spec, security, or block review): include only the review mode, diff command, commit list, checkout path when deep, spec/plan paths, and standards paths (plus expected return). Do **not** include the implementer's debug narrative, failed-command archaeology, or chat history. Prefer [review-template.md](review-template.md) over the full template.
 
 ## Process
 
