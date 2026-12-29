@@ -20,7 +20,7 @@ When you hit a wall — a command that doesn't work as I described, a constraint
 
 If the right path diverges from what I said, diverging is correct: take it and present the divergence. An honest blocker is a good outcome. A "working" result built on workarounds — flags, special cases, conversion shims, parallel paths — is the worst outcome, regardless of effort already spent.
 
-Exception: during migrations, adapters and conversion shims between old and new interfaces are legitimate design, not workarounds. See `codebase-design`.
+Exception: during migrations, adapters and conversion shims between old and new interfaces are legitimate design, not workarounds.
 
 ## Artifact language
 
@@ -45,32 +45,20 @@ Exception: during migrations, adapters and conversion shims between old and new 
 
 - Prefer using `work` instead of organization- or employer-specific abbreviations in directory and namespace naming when the value is not a fixed identifier.
 
-## BB plugins
-
-- New bb plugins are standalone `bb-plugin-<name>` repos, born private on the work GitHub account (`<work>/bb-plugin-<name>`). Only work-exclusive plugins stay on that account long-term.
-- Mirror non-sensitive plugins to a private personal-account repo as an offboarding backup. Mirrored repos must stay free of employer/proprietary identifiers and secrets (`data-boundary`).
-- Plugins that can be public start private with the intent to publish. When made public, also publish to the BB plugin marketplace.
-
 ## Link formatting
 
-- The full form is a markdown link whose visible text is `<owner>/<repo>#<id> - <title>`. Example: `[<owner>/<repo>#682 - <title>](https://github.com/<owner>/<repo>/pull/682)`. Use `/issues/<id>` for issues.
-- Use the full form the first time a PR or issue appears in a reply, and for every item in a list or draft meant to be copied, such as Slack or other feedback.
-- After that first full mention in the same reply, a shorter reference is enough.
-- Do not paste a raw GitHub URL. Cursor rewrites it into `#<id>` and drops the repository.
-
-## Slack outbound
-
-- When preparing or sending Slack messages, follow `slack-outbound`: ground in the destination channel/thread, write for that audience, print the exact message as a preview, and stop for the user's approval before any Slack write tool. Approval covers that one message only. Send approved messages directly (`slack_send_message`); use `slack_send_message_draft` only when explicitly requested.
+- Never wrap real URLs (http:// or https://) or Markdown links in inline code. Reserve inline code for templates and placeholders using `<...>`, CLI commands, or literal code.
+- The full GitHub form is a Markdown link whose visible text is `<owner>/<repo>#<id> - <title>`, for example `[<owner>/<repo>#682 - <title>](https://github.com/<owner>/<repo>/pull/682)`. Use `/issues/<id>` for issues.
+- Use the full form the first time a PR or issue appears in a reply, and for every item in a list or draft meant to be copied, such as Slack or other feedback. After that first full mention in the same reply, a shorter reference is enough.
+- Make every other real URL clickable in chat replies, Orca items, Slack, Linear, and docs: use the full Markdown link or a raw URL, never inline code. In Slack previews, keep raw URLs in the fenced mrkdwn snippet per `slack-outbound`.
 
 ## Git commit destinations
 
-- In the user's **personal** GitHub repos (owner `gullitmiranda`, e.g. `~/code/gullit/...`), committing/pushing directly to `main` is allowed without explicit per-task confirmation. The safety skill's "never commit to main/master" rule applies to shared or organizational repos, not personal ones. Still keep commits well-scoped and reversible.
+- In the user's **personal** GitHub repos (owner `gullitmiranda`), `main` is an allowed commit and push destination without a per-task main-protection confirmation or a feature-branch/PR requirement; resolve the clone path through `workspace-topology` / `WORKSPACE.md`. The `safety` and `git` rules that forbid committing or pushing directly to `main`/`master` apply to shared or organizational repos, not personal ones. Still keep commits well-scoped and reversible, and do not push unless requested.
 
 ## PR merge method
 
-- Never squash-merge, and never treat squash as a repository's default or only option. Merge commit
-  is the default; squash only when the repo permits nothing else. Verify the allowed methods before
-  choosing, per `pr` › Merge Method.
+- Never squash-merge, and never treat squash as a repository's default or only option. Default to a merge commit; when `required_linear_history` forbids merge commits, prefer rebase-merge over squash; use squash only when no other method is permitted or the user explicitly asks for it. Verify the allowed methods before choosing, per `pr` › Merge Method.
 
 ## Git commit cadence
 
@@ -81,18 +69,9 @@ Exception: during migrations, adapters and conversion shims between old and new 
 
 - For multi-block implementation or intake that routes to `build-plan` /
   `incremental-delivery`, apply the `agent-selection` delegation gate, then
-  present and follow the smallest honest orchestration cast: roles, runtimes,
+  present and follow the smallest honest orchestration cast for the active
+  surface (such as Orca workers or Pi/Claude/Codex): roles, runtimes,
   **concrete models per role** (not primary `inherit`), write sets, sequencing,
   and any justified clean-context reviews. Multiple steps or files do not by
   themselves justify multiple agents; coupled decisions and final synthesis
   stay with one writer. Prefer **bullets** in chat over wide tables.
-
-## PR Review Comments
-
-- When the user asks to resolve PR review comments from automated review agents, handle each targeted comment individually by replying in GitHub or updating the PR, whichever best resolves it, and then mark the thread/comment as resolved before finishing.
-
-## GitHub issues
-
-- Creating an issue always includes the minimal triage: one type label, area or component labels when the repo has them, and a complexity estimate (S/M/L with a reason). Follow `github-issue`.
-- Never assign an issue unless the request explicitly names who is doing the work, including "I'll do it myself".
-- Do not set milestone, project, or due date unless requested.

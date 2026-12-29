@@ -46,9 +46,10 @@ When a rule governs implementation-plan, note, or scratch location, lifecycle, o
 | Priority | Location | Notes |
 | -------- | -------- | ----- |
 | 1 | Topical SKILL.md in `~/.agents/skills/`, `~/.claude/skills/`, `~/.cursor/skills/`, `~/.codex/skills/` | Best topical match wins |
-| 2 | `~/.claude/CLAUDE.md` | Claude Code user-level |
-| 3 | `~/.codex/AGENTS.md` | Codex user-level |
-| Fallback | `~/.cursor/skills/user-preferences/SKILL.md` | Only if no topical match |
+| 2 | `~/.pi/agent/AGENTS.md` | Pi user-level |
+| 3 | `~/.claude/CLAUDE.md` | Claude Code user-level |
+| 4 | `~/.codex/AGENTS.md` | Codex user-level |
+| Fallback | `~/.agents/skills/user-preferences/SKILL.md` | Only if no topical match |
 
 **scope = project:**
 

@@ -20,8 +20,6 @@ Provide the single public entry point for engineering-workflow discovery and rou
   runtimes, models, write sets, review triggers). A steps-only recommendation
   is incomplete. Keep **Status** as inventory only; do not duplicate it inside
   the sketch.
-- Check Priorities-canvas membership (see `user-preferences`): flag non-canvas
-  work as low priority; prefer canvas items or work that unblocks them.
 
 ## Procedure
 

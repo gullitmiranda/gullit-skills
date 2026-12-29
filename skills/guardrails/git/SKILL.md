@@ -16,14 +16,14 @@ description: >-
 
 ## Steps
 
-1. **Branch safety**: if on main/master and `/commit` was invoked without `--main`, automatically create a feature branch from the detected changes (see Auto Branch Creation) before committing. `--main` allows committing directly to main/master — emergency fixes only.
+1. **Branch safety**: if on main/master and `/commit` was invoked without `--main`, automatically create a feature branch from the detected changes (see Auto Branch Creation) before committing. `--main` allows committing directly to main/master — in personal repos, see `user-preferences`; in shared or organizational repos it is for emergency fixes only. Personal repos may commit directly to `main` when requested or repository policy allows.
 2. **Analyze changes**: `git status` and `git diff --cached` (or `git diff` for all changes with `--all`). Detect the conventional commit type (`feat`, `fix`, `chore`, `docs`, `style`, `refactor`, `test`) and any issue references.
 3. **Generate message**: `<type>(<scope>): <description>` — concise, present tense, imperative. Include issue references only when present in the prompt or staged content: GitHub Issues by default (`#123` or `owner/repo#123`); Linear `TEAM-123` IDs only when explicitly referenced.
 4. **Commit**: heredoc for multi-line messages; commit staged changes only unless `--all` (stages everything). Confirm with `git log`.
 
 ## Auto Branch Creation
 
-When on main/master without `--main`, create a branch named by change type before committing:
+When on main/master without `--main`, create a branch named by change type before committing in shared or organizational repos. Personal repos may commit directly to `main` as allowed by `user-preferences`.
 
 - `feature/<type>-<short-description>` for features
 - `fix/<short-description>` for fixes
@@ -64,12 +64,12 @@ Trunk's pre-commit hook opens `/dev/tty` when stderr looks like a TTY. Agent run
 ## Safety Checks
 
 - Never commit to a personal public repository until the data-boundary scan is clean.
-- Never commit to main/master without explicit approval (unless `--main`).
+- Never commit to main/master without explicit approval (unless `--main`); personal repos follow `user-preferences`, which allows direct commits to `main` without per-task main-protection confirmation.
 - Never commit unstaged changes without being asked (unless `--all`).
-- Never push automatically.
+- Never push automatically; a push must be requested. In personal repos, pushing directly to `main` is allowed when requested (see `user-preferences`).
 - Always show what will be committed before executing.
-- Automatically create a feature branch when on main/master.
-- `--main` bypasses main/master protection — emergency fixes only.
+- Automatically create a feature branch when on main/master in shared or organizational repos; personal repos follow `user-preferences`.
+- `--main` bypasses main/master protection — emergency fixes only in shared or organizational repos.
 
 ## Worktree Workflow
 
@@ -103,8 +103,8 @@ with `main` as a fresh base. NEVER merge the feature branch into `main`.
 
 - `/commit` — staged changes only (default)
 - `/commit --all` — stage and commit all changes (unstaged + staged)
-- `/commit --main` — commit directly to main/master (emergency fixes only)
-- `/commit --main --all` — stage all and commit directly to main/master (emergency fixes only)
+- `/commit --main` — commit directly to main/master (personal repos per `user-preferences`; shared or organizational repos emergency fixes only)
+- `/commit --main --all` — stage all and commit directly to main/master (same exception)
 
 ---
 
