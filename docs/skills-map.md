@@ -52,6 +52,7 @@ Use these whenever their boundary applies.
 - `supply-chain-safety` and `js-supply-chain-safety`: secure package and tool installation; the stricter applicable rule wins.
 - `publish-safe-links`: prevent local or unpublished paths from appearing in publishable text.
 - `slack-outbound`: compose Slack messages for the destination audience (ground, draft, confirm before send).
+- `orca-slack-watch`: watch Slack channels, threads, and DMs from an Orca chat and gate scheduled automations with a precheck cursor.
 - `pr`, `pr-delivery`, and `pr-babysit`: pull-request lifecycle work when requested.
 - `github-issue`: create GitHub issues with mandatory type and area labels plus a complexity estimate; no assignee by default.
 
