@@ -38,17 +38,31 @@ Write for the people who will read the message in Slack, not for this chat.
   risk, rollback caveat, or explicit decision required). Keep it to one short
   clause or a thread follow-up.
 - Never call a Slack write tool (`slack_send_message`, drafts included) until
-  the user has explicitly approved the exact text. Print the message in chat and
-  stop; approval covers that one message and does not carry to follow-ups,
+  the user has explicitly approved the exact text. Present the destination and
+  raw mrkdwn code block through the host runtime's confirmation/approval
+  mechanism — preferring a 1-click approval prompt/item when supported, or
+  printing in chat otherwise — and stop, including after revising a draft;
+  approval covers that one message only and never carries to follow-ups,
   corrections, or other destinations.
 - "Send directly" means skip the Slack draft, not skip the review: the text is
-  still approved in chat first.
+  still approved first.
 - Send the approved text byte-for-byte. Slack renders mrkdwn: `*bold*`,
   `_italic_`, `•` bullets, raw URLs. Never convert to standard markdown
   (`**bold**`, `-`) before calling `slack_send_message` — even though its
   tool schema says "standard markdown". The local `slack-mcp-stdio` bridge
   posts mrkdwn straight to `chat.postMessage`, so `**bold**` ships as
   literal asterisks.
+- Never rely on plain `@username` to ping a user via Slack API:
+  `chat.postMessage` renders it as plain text without notification. In
+  `slack_send_message`, write user mentions inline as `<@USER_ID|Name>` (e.g.
+  `<@U12345678|Alice>`) so the exact User ID is preserved while staying readable
+  at a glance; this is an intentional exception to byte-for-byte submission:
+  the local `slack-mcp-stdio` bridge strips `|Name`, normalizing
+  `<@USER_ID|Name>` → `<@USER_ID>` before posting to `chat.postMessage`.
+- On hosted/non-normalizing paths (`slack_send_message_draft` or another
+  client), or whenever a raw `<@USER_ID>` / `<!subteam^...>` appears without an
+  inline label, put a 1-line legend right above the code block (e.g.
+  `Mentions: <@U12345678> = Alice`), including on revised drafts.
 - Post-send edits are not a safety net: some workspaces close the edit
   window (`edit_window_closed`), so a mis-formatted message can never be
   fixed or deleted. Pre-send fidelity is the only fidelity.
@@ -63,7 +77,7 @@ Write for the people who will read the message in Slack, not for this chat.
   and the full `https://github.com/<owner>/<repo>/pull/<n>` (or `/issues/<n>`)
   URL. Naming the repo in the sentence does not replace the URL. Do not wrap
   the URL in inline code or otherwise obscure it.
-- Deliver the chat preview and any draft as raw Slack mrkdwn inside a fenced code block so copy/paste works as a snippet: plain *bold* bullets, raw URLs, never rendered chat markdown or [text](url) syntax.
+- Deliver the approval preview and any draft as raw Slack mrkdwn inside a fenced code block so copy/paste works as a snippet: plain *bold* bullets, raw URLs, never rendered chat markdown or [text](url) syntax.
 - If the message fits in one or two short lines, it must not become a
   paragraph; length needs a reason the reader can act on.
 
@@ -153,13 +167,15 @@ https://github.com/<owner>/<repo>/pull/<n>
    Include only: who/what, why it matters here, the next step or ask, and
    clickable public links. Match channel tone from the recent messages, not
    from this conversation.
-4. **Ship posture.** Print the exact message and stop. Write to Slack only
-   after the user approves that text, then send it byte-for-byte — no
-   re-formatting pass between approval and the tool call. Route:
-   `slack_send_message` directly;
-   `slack_send_message_draft` only when the user explicitly asked for a
-   draft. Approval never extends to a later message. After send, return the
-   message permalink when available.
+4. **Ship posture.** Present the exact destination and message through the
+   host runtime's confirmation/approval mechanism (prefer a 1-click approval
+   prompt/item when supported; otherwise print it in chat) and stop, including
+   after revising a draft. Write to Slack only after the user approves that
+   exact text, then send it byte-for-byte — no re-formatting pass between
+   approval and the tool call. Route: `slack_send_message` directly;
+   `slack_send_message_draft` only when the user explicitly asked for a draft.
+   Approval never extends to a later message. After send, return the message
+   permalink when available.
 
 ## Permalinks
 
