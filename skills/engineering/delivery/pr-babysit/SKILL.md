@@ -108,8 +108,9 @@ Propose re-review only when all hold for the current `head_sha`: PR is open, not
 
 1. Resolve the destination in order: local tracking Item/thread metadata → optional public review-destination line in the PR body → configured repo/workspace default. If none exists, still prepare the draft and ask where to post.
 2. Prepare a short Slack draft per `slack-outbound`: reply in the existing review thread when there is one with one short line saying fixes are in and ready for another look, plus the PR title and full PR URL; never enumerate fixes or narrate routine CI. When an automated reviewer covers the repo and its verdict would block human review, state whether it has arrived or is still pending.
-3. Show the exact raw Slack mrkdwn to the user and ask for explicit one-click approval (for example, approve the draft or move the tracking Item to a `Needs you` state). Never send it directly; `slack-outbound`'s approval rule is unchanged.
-4. After an approved send, record the notified `head_sha` in the local tracking Item/context so the same commit is never pinged twice. Keep private destinations (DM, restricted channel, bot rule, last-notified SHA) in local context only, never in the public PR body.
+3. Identify the human reviewer(s) who requested changes. Propose re-requesting their review on GitHub (for example `gh pr edit <n> --add-reviewer <login>` or GitHub Re-request review) together with the Slack draft in the same approval prompt/Item. If no reviewer can be identified, ask.
+4. Show the exact raw Slack mrkdwn and GitHub re-request action to the user and ask for explicit one-click approval (for example, approve the draft/action or move the tracking Item to a `Needs you` state). Never send or re-request directly; execute each only after the owner explicitly approves that exact action, and never carry approval over to another message or action. `slack-outbound`'s approval rule is unchanged.
+5. After an approved send, record the notified `head_sha` in the local tracking Item/context so the same commit is never pinged twice. Keep private destinations (DM, restricted channel, bot rule, last-notified SHA) in local context only, never in the public PR body.
 
 ## After a Confirmed Merge
 
