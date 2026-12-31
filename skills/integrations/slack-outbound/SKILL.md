@@ -12,6 +12,11 @@ Write for the people who will read the message in Slack, not for this chat.
 
 ## Hard Rules
 
+- **Speak as the account owner.** Outgoing messages are sent from the user's
+  own Slack account, so write in first person (`I/me/my` / `eu/meu`) as the
+  user. Never refer to the user/owner in third person by name, handle, role, or
+  description inside the message text; third-person references are acceptable
+  only for other people.
 - Resolve the destination first: channel, DM, or thread (URL, name, or ID).
 - Before drafting, read destination context when tools allow: thread parent +
   replies, or recent channel messages. If tools are unavailable, ask for the
@@ -126,6 +131,18 @@ https://github.com/<owner>/<repo>/pull/<n>
   requested.
 
 ## Good vs. Bad
+
+Bad — written about the owner in third person:
+
+```
+<Owner> will share the token with you once it is ready.
+```
+
+Good — written in the owner's own voice:
+
+```
+I'll share the token with you once it is ready.
+```
 
 Bad — filler opener, restated diff, routine CI/plan status:
 
