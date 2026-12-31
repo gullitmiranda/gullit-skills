@@ -49,6 +49,7 @@ Use these whenever their boundary applies.
 
 - `safety`, `git`, and `git-worktree`: repository state, branch, worktree, and destructive-operation safety.
 - `data-boundary`: prevent private or context-specific information from leaking.
+- `1password`: retrieve secrets with batched, non-interactive `op` calls without exposing values.
 - `supply-chain-safety` and `js-supply-chain-safety`: secure package and tool installation; the stricter applicable rule wins.
 - `publish-safe-links`: prevent local or unpublished paths from appearing in publishable text.
 - `slack-outbound`: compose Slack messages for the destination audience (ground, draft, confirm before send).
